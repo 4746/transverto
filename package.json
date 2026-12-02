@@ -3,7 +3,7 @@
   "description": "Generate automatically translations for your i18n json translate files",
   "homepage": "https://github.com/4746/transverto",
   "bugs": "https://github.com/4746/transverto/issues",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "license": "MIT",
   "keywords": [
     "transverto",
@@ -40,8 +40,8 @@
     "@inquirer/prompts": "^8.5.2",
     "@json2csv/plainjs": "^7.0.7",
     "@modelcontextprotocol/server": "^2.4.0",
-    "@oclif/core": "^4.13.2",
-    "@oclif/plugin-help": "^6.2.56",
+    "@oclif/core": "^5.1.15",
+    "@oclif/plugin-help": "^7.0.10",
     "@oclif/table": "^0.5.9",
     "chalk": "^6.0.0",
     "fs-extra": "^11.4.0",
@@ -59,7 +59,7 @@
     "eslint-config-oclif": "^6.0.179",
     "eslint-config-prettier": "^10.1.8",
     "eslint-import-resolver-typescript": "^4.4.5",
-    "oclif": "^4.23.29",
+    "oclif": "^6.0.19",
     "shx": "^0.4.0",
     "ts-node": "^10.9.2",
     "typescript": "^6.0.3"
