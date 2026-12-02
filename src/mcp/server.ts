@@ -2,6 +2,7 @@ import {McpServer} from '@modelcontextprotocol/server'
 import {z} from 'zod'
 
 import {LabelAddService} from '../shared/label-add.service.js'
+import {LabelMutationService} from '../shared/label-mutation.service.js'
 import {LabelSearchService} from '../shared/label-search.service.js'
 import {readProjectConfig} from '../shared/project-config.js'
 import {StatusService} from '../shared/status.service.js'
@@ -19,7 +20,9 @@ const INSTRUCTIONS = [
   'Before adding UI text, call get_project_info to learn the languages and the key format, then search_labels',
   '(mode "text" searches by value) to reuse an existing label. To add a label, write the translations for every',
   'configured language yourself, keep placeholders such as {name}, {{name}} and %s unchanged, and call add_label.',
-  'Use dryRun: true to validate first. Never edit the dictionary JSON files or the generated types directly.',
+  'Use replace_label to change the text of an existing label, rename_label to change its key and delete_label to',
+  'remove labels that are no longer used. Use dryRun: true to validate first, especially before deleting.',
+  'Never edit the dictionary JSON files or the generated types directly.',
 ].join(' ')
 
 const toolResult = (data: object) => ({
@@ -135,6 +138,77 @@ export const createTransvertoMcpServer = (options: ITransvertoMcpServerOptions):
     sourceLanguage: input.sourceLanguage,
     sourceText: input.sourceText,
     translations: input.translations,
+  })))
+
+  server.registerTool('replace_label', {
+    annotations: {destructiveHint: true, idempotentHint: true, openWorldHint: false, readOnlyHint: false},
+    description: [
+      'Change the text of an existing label in one or more languages in one atomic write.',
+      'The key must exist in the source language. Translations must keep the placeholders of the source text.',
+      'When the source text changes, the result lists languages whose untouched translations no longer match it.',
+    ].join(' '),
+    inputSchema: z.object({
+      dryRun: z.boolean().optional().describe('Validate and return the changes without writing files (default false).'),
+      key: z.string().min(1).describe('Existing label key.'),
+      translations: z.record(z.string(), z.string()).describe('New texts keyed by language code; may include the source language.'),
+    }),
+    title: 'Replace label text',
+  }, async input => run(async () => LabelMutationService.replace({
+    config: await config(),
+    cwd: options.cwd,
+    dryRun: input.dryRun,
+    key: input.key,
+    translations: input.translations,
+  })))
+
+  server.registerTool('rename_label', {
+    annotations: {destructiveHint: true, idempotentHint: false, openWorldHint: false, readOnlyHint: false},
+    description: [
+      'Rename a label key in every dictionary and regenerate the TypeScript label types in one atomic write.',
+      'The new key must match labelValidation. An existing new key is only replaced with overwrite: true.',
+      'Update the code that uses the old key afterwards.',
+    ].join(' '),
+    inputSchema: z.object({
+      dryRun: z.boolean().optional().describe('Validate and return the changes without writing files (default false).'),
+      languages: z.array(z.string()).optional().describe('Languages to rename in; defaults to all configured languages.'),
+      newKey: z.string().min(1).describe('New label key.'),
+      oldKey: z.string().min(1).describe('Existing label key.'),
+      overwrite: z.boolean().optional().describe('Replace values that already exist under the new key (default false).'),
+    }),
+    title: 'Rename label',
+  }, async input => run(async () => LabelMutationService.rename({
+    config: await config(),
+    cwd: options.cwd,
+    dryRun: input.dryRun,
+    languages: input.languages,
+    newKey: input.newKey,
+    oldKey: input.oldKey,
+    overwrite: input.overwrite,
+  })))
+
+  server.registerTool('delete_label', {
+    annotations: {destructiveHint: true, idempotentHint: true, openWorldHint: false, readOnlyHint: false},
+    description: [
+      'Delete labels from every dictionary and regenerate the TypeScript label types in one atomic write.',
+      'The pattern is an exact key, a key prefix (deletes the whole branch) or a pattern with * at the start or end',
+      '(for example "*.deprecated"). Deleting every label is not allowed. Run with dryRun: true first and check matchedKeys.',
+    ].join(' '),
+    inputSchema: z.object({
+      dryRun: z.boolean().optional().describe('Return the keys that would be deleted without writing files (default false).'),
+      exclude: z.array(z.string()).optional().describe('Key patterns to keep.'),
+      include: z.array(z.string()).optional().describe('Only delete keys matching these patterns.'),
+      languages: z.array(z.string()).optional().describe('Languages to delete from; defaults to all configured languages.'),
+      pattern: z.string().min(1).describe('Exact key, key prefix, or edge-wildcard pattern.'),
+    }),
+    title: 'Delete labels',
+  }, async input => run(async () => LabelMutationService.remove({
+    config: await config(),
+    cwd: options.cwd,
+    dryRun: input.dryRun,
+    exclude: input.exclude,
+    include: input.include,
+    languages: input.languages,
+    pattern: input.pattern,
   })))
 
   return server

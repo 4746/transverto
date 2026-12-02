@@ -4,10 +4,11 @@ import type {IConfig} from './config.js'
 import type {ILabelAddConflict, ILabelAddPlan} from './entities/label-add.js'
 import type {ITranslationBatchOutput, ITranslationFailed} from './entities/translation-batch.js'
 
-import {LABEL_VALIDATION_DEFAULT} from './config.js'
 import {LabelAddExecutor} from './label-add-executor.js'
 import {inspectLabelAddKey, LabelAddPlanner} from './label-add-planner.js'
 import {LabelAddRepository} from './label-add.repository.js'
+import {validateLabelKey} from './label-key.js'
+import {runInProjectQueue} from './project-queue.js'
 import {resolveTranslationBatchConfig} from './translation-batch.config.js'
 import {TranslationBatchService} from './translation-batch.service.js'
 import {TranslationService} from './translation.service.js'
@@ -65,25 +66,6 @@ const translationFailureMessage = (batch: ITranslationBatchOutput): string => {
   return lines.join('\n')
 }
 
-const RESERVED_KEY_SEGMENTS = new Set(['__proto__', 'constructor', 'prototype'])
-
-// Runs before planning so a dry run rejects exactly the keys a real write would reject.
-const validateKey = (config: IConfig, key: string): void => {
-  if (typeof key !== 'string' || key.trim() === '') throw new Error('Label key must not be empty.')
-  const pattern = config.labelValidation || LABEL_VALIDATION_DEFAULT
-  if (!new RegExp(pattern).test(key)) {
-    throw new Error(`Label key "${key}" does not match labelValidation ${pattern}.`)
-  }
-
-  const segments = key.split('.')
-  if (segments.includes('')) {
-    throw new Error(`Label key "${key}" must not contain empty segments (leading, trailing or repeated dots).`)
-  }
-
-  const reserved = segments.find(segment => RESERVED_KEY_SEGMENTS.has(segment))
-  if (reserved) throw new Error(`Label key "${key}" must not contain the reserved segment "${reserved}".`)
-}
-
 const describe = (
   plan: ILabelAddPlan,
   engineValues: ReadonlyMap<string, string>,
@@ -108,7 +90,7 @@ const describe = (
  */
 const addNow = async (input: ILabelAddServiceInput): Promise<ILabelAddServiceResult> => {
   const {config} = input
-  validateKey(config, input.key)
+  validateLabelKey(config, input.key)
   if (typeof input.sourceText !== 'string' || input.sourceText.trim() === '') {
     throw new Error('Source text must not be empty.')
   }
@@ -175,23 +157,7 @@ const addNow = async (input: ILabelAddServiceInput): Promise<ILabelAddServiceRes
   return result(files, new Map((batch?.results ?? []).map(item => [item.to, item.translatedText])))
 }
 
-const queues = new Map<string, Promise<unknown>>()
-
-/**
- * Runs label adds for the same project one after another. Parallel calls (an agent may issue several tool calls at
- * once) would otherwise plan against the same snapshot and all but one would fail the file preconditions.
- * Writes from other processes are still guarded by the file locks of the transaction.
- */
-const add = async (input: ILabelAddServiceInput): Promise<ILabelAddServiceResult> => {
-  const project = path.resolve(input.cwd)
-  const previous = queues.get(project) ?? Promise.resolve()
-  const current = previous.catch(() => {}).then(() => addNow(input))
-  queues.set(project, current)
-  try {
-    return await current
-  } finally {
-    if (queues.get(project) === current) queues.delete(project)
-  }
-}
+const add = async (input: ILabelAddServiceInput): Promise<ILabelAddServiceResult> =>
+  runInProjectQueue(input.cwd, () => addNow(input))
 
 export const LabelAddService = {add}
