@@ -565,11 +565,10 @@ source text, and existing keys unless `overwrite: true` is passed.
 The server talks stdio and starts from the project that has `.ctv.config.json`. Pass `--cwd <dir>` when the client
 starts it from another folder (for example in a monorepo).
 
-`ctv-mcp` is available from version 2.1.0. Install Transverto in the project first; while the version is a beta,
-install it with the `beta` tag, because a range such as `^2.0.2` does not match prereleases:
+`ctv-mcp` is available from version 2.1.0. Install or update Transverto in the project first:
 
 ```shell
-npm i -D @cli107/transverto@beta
+npm i -D @cli107/transverto@latest
 ```
 
 Each client can start the server in one of two ways:
@@ -679,7 +678,7 @@ EXAMPLES
   $ ctv cache:clear --force
 ```
 
-_See code: [src/commands/cache/clear.ts](https://github.com/4746/transverto/blob/v2.1.0-beta.0/src/commands/cache/clear.ts)_
+_See code: [src/commands/cache/clear.ts](https://github.com/4746/transverto/blob/v2.1.0/src/commands/cache/clear.ts)_
 
 ## `ctv cache:list`
 
@@ -707,7 +706,7 @@ EXAMPLES
   $ ctv cache:list --json
 ```
 
-_See code: [src/commands/cache/list.ts](https://github.com/4746/transverto/blob/v2.1.0-beta.0/src/commands/cache/list.ts)_
+_See code: [src/commands/cache/list.ts](https://github.com/4746/transverto/blob/v2.1.0/src/commands/cache/list.ts)_
 
 ## `ctv cache:prune`
 
@@ -729,7 +728,7 @@ EXAMPLES
   $ ctv cache:prune --json
 ```
 
-_See code: [src/commands/cache/prune.ts](https://github.com/4746/transverto/blob/v2.1.0-beta.0/src/commands/cache/prune.ts)_
+_See code: [src/commands/cache/prune.ts](https://github.com/4746/transverto/blob/v2.1.0/src/commands/cache/prune.ts)_
 
 ## `ctv doctor`
 
@@ -755,7 +754,7 @@ EXAMPLES
   $ ctv doctor --check-engine --timeout 5000
 ```
 
-_See code: [src/commands/doctor.ts](https://github.com/4746/transverto/blob/v2.1.0-beta.0/src/commands/doctor.ts)_
+_See code: [src/commands/doctor.ts](https://github.com/4746/transverto/blob/v2.1.0/src/commands/doctor.ts)_
 
 ## `ctv export:csv [LANGCODE]`
 
@@ -793,7 +792,7 @@ EXAMPLES
   $ ctv export:csv --eol=lf
 ```
 
-_See code: [src/commands/export/csv.ts](https://github.com/4746/transverto/blob/v2.1.0-beta.0/src/commands/export/csv.ts)_
+_See code: [src/commands/export/csv.ts](https://github.com/4746/transverto/blob/v2.1.0/src/commands/export/csv.ts)_
 
 ## `ctv help [COMMAND]`
 
@@ -854,7 +853,7 @@ EXAMPLES
   $ ctv import:csv translations.csv --existing overwrite --empty clear --write
 ```
 
-_See code: [src/commands/import/csv.ts](https://github.com/4746/transverto/blob/v2.1.0-beta.0/src/commands/import/csv.ts)_
+_See code: [src/commands/import/csv.ts](https://github.com/4746/transverto/blob/v2.1.0/src/commands/import/csv.ts)_
 
 ## `ctv init`
 
@@ -898,7 +897,7 @@ EXAMPLES
   $ ctv init --force
 ```
 
-_See code: [src/commands/init.ts](https://github.com/4746/transverto/blob/v2.1.0-beta.0/src/commands/init.ts)_
+_See code: [src/commands/init.ts](https://github.com/4746/transverto/blob/v2.1.0/src/commands/init.ts)_
 
 ## `ctv label [ADD] [DELETE] [GET] [MOVE] [RENAME] [REPLACE] [SUGGEST] [SYNC]`
 
@@ -922,7 +921,7 @@ DESCRIPTION
   Label management command.
 ```
 
-_See code: [src/commands/label/index.ts](https://github.com/4746/transverto/blob/v2.1.0-beta.0/src/commands/label/index.ts)_
+_See code: [src/commands/label/index.ts](https://github.com/4746/transverto/blob/v2.1.0/src/commands/label/index.ts)_
 
 ## `ctv label:add [LABEL]`
 
@@ -954,7 +953,7 @@ EXAMPLES
   $ ctv label:add "hello.world" -t "Hello World!"
 ```
 
-_See code: [src/commands/label/add.ts](https://github.com/4746/transverto/blob/v2.1.0-beta.0/src/commands/label/add.ts)_
+_See code: [src/commands/label/add.ts](https://github.com/4746/transverto/blob/v2.1.0/src/commands/label/add.ts)_
 
 ## `ctv label:delete PATTERN`
 
@@ -990,7 +989,7 @@ EXAMPLES
   $ ctv label:delete "admin.*" --force
 ```
 
-_See code: [src/commands/label/delete.ts](https://github.com/4746/transverto/blob/v2.1.0-beta.0/src/commands/label/delete.ts)_
+_See code: [src/commands/label/delete.ts](https://github.com/4746/transverto/blob/v2.1.0/src/commands/label/delete.ts)_
 
 ## `ctv label:get [QUERY]`
 
@@ -1030,7 +1029,7 @@ EXAMPLES
   $ ctv label:get home --mode prefix --limit 10
 ```
 
-_See code: [src/commands/label/get.ts](https://github.com/4746/transverto/blob/v2.1.0-beta.0/src/commands/label/get.ts)_
+_See code: [src/commands/label/get.ts](https://github.com/4746/transverto/blob/v2.1.0/src/commands/label/get.ts)_
 
 ## `ctv label:move OLD-PREFIX NEW-PREFIX`
 
@@ -1067,7 +1066,7 @@ EXAMPLES
   $ ctv label:move old.section new.section --overwrite --write --json
 ```
 
-_See code: [src/commands/label/move.ts](https://github.com/4746/transverto/blob/v2.1.0-beta.0/src/commands/label/move.ts)_
+_See code: [src/commands/label/move.ts](https://github.com/4746/transverto/blob/v2.1.0/src/commands/label/move.ts)_
 
 ## `ctv label:rename OLD [NEW]`
 
@@ -1104,7 +1103,7 @@ EXAMPLES
   $ ctv label:rename old.key new.key --overwrite --write --json
 ```
 
-_See code: [src/commands/label/rename.ts](https://github.com/4746/transverto/blob/v2.1.0-beta.0/src/commands/label/rename.ts)_
+_See code: [src/commands/label/rename.ts](https://github.com/4746/transverto/blob/v2.1.0/src/commands/label/rename.ts)_
 
 ## `ctv label:replace LABEL`
 
@@ -1132,7 +1131,7 @@ EXAMPLES
   $ ctv label:replace hello.world -t="Hello world!!!" -fen
 ```
 
-_See code: [src/commands/label/replace.ts](https://github.com/4746/transverto/blob/v2.1.0-beta.0/src/commands/label/replace.ts)_
+_See code: [src/commands/label/replace.ts](https://github.com/4746/transverto/blob/v2.1.0/src/commands/label/replace.ts)_
 
 ## `ctv label:suggest TEXT`
 
@@ -1163,7 +1162,7 @@ EXAMPLES
   $ ctv label:suggest "Обрати тип QR-коду" --engine lmstudio --json
 ```
 
-_See code: [src/commands/label/suggest.ts](https://github.com/4746/transverto/blob/v2.1.0-beta.0/src/commands/label/suggest.ts)_
+_See code: [src/commands/label/suggest.ts](https://github.com/4746/transverto/blob/v2.1.0/src/commands/label/suggest.ts)_
 
 ## `ctv label:sync`
 
@@ -1207,7 +1206,7 @@ EXAMPLES
   $ ctv label:sync --auto-translate --no-fallback --dry-run
 ```
 
-_See code: [src/commands/label/sync.ts](https://github.com/4746/transverto/blob/v2.1.0-beta.0/src/commands/label/sync.ts)_
+_See code: [src/commands/label/sync.ts](https://github.com/4746/transverto/blob/v2.1.0/src/commands/label/sync.ts)_
 
 ## `ctv language:add CODE`
 
@@ -1232,7 +1231,7 @@ EXAMPLES
   $ ctv language:add de --copy-from en
 ```
 
-_See code: [src/commands/language/add.ts](https://github.com/4746/transverto/blob/v2.1.0-beta.0/src/commands/language/add.ts)_
+_See code: [src/commands/language/add.ts](https://github.com/4746/transverto/blob/v2.1.0/src/commands/language/add.ts)_
 
 ## `ctv language:list`
 
@@ -1254,7 +1253,7 @@ EXAMPLES
   $ ctv language:list --json
 ```
 
-_See code: [src/commands/language/list.ts](https://github.com/4746/transverto/blob/v2.1.0-beta.0/src/commands/language/list.ts)_
+_See code: [src/commands/language/list.ts](https://github.com/4746/transverto/blob/v2.1.0/src/commands/language/list.ts)_
 
 ## `ctv language:remove CODE`
 
@@ -1288,7 +1287,7 @@ EXAMPLES
   $ ctv language:remove uk --delete-file --force
 ```
 
-_See code: [src/commands/language/remove.ts](https://github.com/4746/transverto/blob/v2.1.0-beta.0/src/commands/language/remove.ts)_
+_See code: [src/commands/language/remove.ts](https://github.com/4746/transverto/blob/v2.1.0/src/commands/language/remove.ts)_
 
 ## `ctv language:rename FROM TO`
 
@@ -1309,7 +1308,7 @@ EXAMPLES
   $ ctv language:rename en en-US
 ```
 
-_See code: [src/commands/language/rename.ts](https://github.com/4746/transverto/blob/v2.1.0-beta.0/src/commands/language/rename.ts)_
+_See code: [src/commands/language/rename.ts](https://github.com/4746/transverto/blob/v2.1.0/src/commands/language/rename.ts)_
 
 ## `ctv preset`
 
@@ -1326,7 +1325,7 @@ EXAMPLES
   $ ctv preset
 ```
 
-_See code: [src/commands/preset.ts](https://github.com/4746/transverto/blob/v2.1.0-beta.0/src/commands/preset.ts)_
+_See code: [src/commands/preset.ts](https://github.com/4746/transverto/blob/v2.1.0/src/commands/preset.ts)_
 
 ## `ctv status`
 
@@ -1362,7 +1361,7 @@ EXAMPLES
   $ ctv status --fail-on warning
 ```
 
-_See code: [src/commands/status.ts](https://github.com/4746/transverto/blob/v2.1.0-beta.0/src/commands/status.ts)_
+_See code: [src/commands/status.ts](https://github.com/4746/transverto/blob/v2.1.0/src/commands/status.ts)_
 
 ## `ctv translate [TEXT]`
 
@@ -1420,7 +1419,7 @@ EXAMPLES
   $ ctv translate --key home.title --to uk --write --confirm
 ```
 
-_See code: [src/commands/translate.ts](https://github.com/4746/transverto/blob/v2.1.0-beta.0/src/commands/translate.ts)_
+_See code: [src/commands/translate.ts](https://github.com/4746/transverto/blob/v2.1.0/src/commands/translate.ts)_
 <!-- commandsstop -->
 
 ---
