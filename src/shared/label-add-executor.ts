@@ -41,6 +41,7 @@ const validatePlanMatchesSnapshot = (input: ILabelAddExecutionInput): void => {
     ...input.plan.requests.map(request => request.to),
     ...input.plan.emptyTargets,
     ...input.plan.preserved,
+    ...(input.plan.provided ?? []).map(entry => entry.language),
   ]
   const targets = languages.filter(language => language !== input.plan.source)
   if (
@@ -107,6 +108,7 @@ const apply = async (input: ILabelAddExecutionInput): Promise<string[]> => {
   validatePlanMatchesSnapshot(input)
   const translations = validateCompleteTranslations(input.plan, input.batch)
   const emptyTargets = new Set(input.plan.emptyTargets)
+  const provided = new Map((input.plan.provided ?? []).map(entry => [entry.language, entry.text]))
   const mutations: IFileMutation[] = []
   let finalDefaultDictionary
 
@@ -116,7 +118,9 @@ const apply = async (input: ILabelAddExecutionInput): Promise<string[]> => {
       setSyncPath(dictionary, input.plan.key, input.plan.sourceText)
     } else {
       const request = input.plan.requests.find(candidate => candidate.to === snapshot.code)
-      if (request) {
+      if (provided.has(snapshot.code)) {
+        setSyncPath(dictionary, input.plan.key, provided.get(snapshot.code))
+      } else if (request) {
         const result = translations.get(translationId(request))
         if (!result) throw new Error(`Missing validated translation for "${snapshot.code}:${input.plan.key}".`)
         setSyncPath(dictionary, input.plan.key, result.translatedText)

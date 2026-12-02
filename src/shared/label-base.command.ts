@@ -1,14 +1,13 @@
 import {input, select} from "@inquirer/prompts";
 import {Command} from '@oclif/core'
 import chalk from "chalk";
-import {readJson} from "fs-extra/esm";
 import fs from "node:fs";
 import path from "node:path";
 
-import {CONFIG_DEFAULT, IConfig, LANG_CODE_DEFAULT} from "./config.js";
-import {CTV_CONFIG_FILE_NAME} from "./constants.js";
+import {IConfig, LANG_CODE_DEFAULT} from "./config.js";
 import {ITranslation, TTranslation} from "./entities/translate.js";
 import {Helper} from "./helper.js";
+import {readProjectConfig} from "./project-config.js";
 import {UTIL} from "./util.js";
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -187,9 +186,7 @@ export abstract class LabelBaseCommand<T extends typeof Command> extends Command
    */
   protected async readCliConfig(): Promise<IConfig> {
     if (!this.cliConfig) {
-      const conf = await readJson(path.join(process.cwd(), CTV_CONFIG_FILE_NAME));
-
-      this.cliConfig = UTIL.mergeDeep(CONFIG_DEFAULT, conf) as IConfig;
+      this.cliConfig = await readProjectConfig(process.cwd());
     }
 
     return this.cliConfig
