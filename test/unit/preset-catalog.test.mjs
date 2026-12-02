@@ -12,12 +12,12 @@ import {
 
 const expected = [
   ['add', 'tl:add', String.raw`-- label:add \&quot;$SelectedText$\&quot;`],
-  ['delete', 'tl:delete', String.raw`-- label:delete \&quot;$SelectedText$\&quot;`],
-  ['doctor', 'tl:doctor', '-- doctor'],
-  ['get', 'tl:get', String.raw`-- label:get \&quot;$SelectedText$\&quot;`],
-  ['rename', 'tl:rename', String.raw`-- label:rename \&quot;$SelectedText$\&quot;`],
-  ['status', 'tl:status', '-- status'],
-  ['suggest', 'tl:suggest', String.raw`-- label:suggest \&quot;$SelectedText$\&quot;`],
+  ['delete', 'tl:delete', String.raw`label:delete \&quot;$SelectedText$\&quot;`],
+  ['doctor', 'tl:doctor', 'doctor'],
+  ['get', 'tl:get', String.raw`label:get \&quot;$SelectedText$\&quot;`],
+  ['rename', 'tl:rename', String.raw`label:rename \&quot;$SelectedText$\&quot;`],
+  ['status', 'tl:status', 'status'],
+  ['suggest', 'tl:suggest', String.raw`label:suggest \&quot;$SelectedText$\&quot;`],
 ]
 
 test('catalog exposes one JetBrains provider and seven unique commands', () => {

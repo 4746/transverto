@@ -3,7 +3,7 @@
   "description": "Generate automatically translations for your i18n json translate files",
   "homepage": "https://github.com/4746/transverto",
   "bugs": "https://github.com/4746/transverto/issues",
-  "version": "2.0.2",
+  "version": "2.1.0-beta.0",
   "license": "MIT",
   "keywords": [
     "transverto",
@@ -33,19 +33,23 @@
     "npm:cache:clean": "npm cache clean --force"
   },
   "bin": {
-    "ctv": "./bin/run.js"
+    "ctv": "bin/run.js",
+    "ctv-mcp": "bin/mcp.js"
   },
   "dependencies": {
     "@inquirer/prompts": "^8.5.2",
     "@json2csv/plainjs": "^7.0.7",
+    "@modelcontextprotocol/server": "^2.4.0",
     "@oclif/core": "^4.13.2",
     "@oclif/plugin-help": "^6.2.56",
     "@oclif/table": "^0.5.9",
     "chalk": "^6.0.0",
     "fs-extra": "^11.4.0",
-    "listr2": "^11.0.0"
+    "listr2": "^11.0.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
     "@oclif/prettier-config": "^0.2.1",
     "@types/fs-extra": "^11.0.4",
     "@types/node": "^24.13.3",

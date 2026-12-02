@@ -8,6 +8,11 @@ export interface ILabelAddConflict {
   readonly reason: 'path_conflict'
 }
 
+export interface ILabelAddProvidedTranslation {
+  readonly language: string
+  readonly text: string
+}
+
 export interface ILabelAddPlan {
   readonly autoTranslate: boolean
   readonly conflicts: readonly ILabelAddConflict[]
@@ -15,6 +20,7 @@ export interface ILabelAddPlan {
   readonly key: string
   readonly languages: readonly string[]
   readonly preserved: readonly string[]
+  readonly provided: readonly ILabelAddProvidedTranslation[]
   readonly requests: readonly ITranslationRequestPlan[]
   readonly source: string
   readonly sourceText: string

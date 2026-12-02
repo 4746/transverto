@@ -16,6 +16,8 @@ Thumbs.db
 /lib
 /tmp
 yarn.lock
+# Transverto write locks (left behind only if a write is interrupted)
+.*.lock
 
 # Dependency directories
 node_modules
