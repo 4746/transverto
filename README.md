@@ -565,7 +565,21 @@ source text, and existing keys unless `overwrite: true` is passed.
 The server talks stdio and starts from the project that has `.ctv.config.json`. Pass `--cwd <dir>` when the client
 starts it from another folder (for example in a monorepo).
 
-Claude Code (`.mcp.json` in the project root, or `claude mcp add transverto -- npx ctv-mcp`):
+`ctv-mcp` is available from version 2.1.0. Install Transverto in the project first; while the version is a beta,
+install it with the `beta` tag, because a range such as `^2.0.2` does not match prereleases:
+
+```shell
+npm i -D @cli107/transverto@beta
+```
+
+Each client can start the server in one of two ways:
+
+1. `npx ctv-mcp` – short and familiar. If the package is not installed in the project, npx looks for a package
+   named `ctv-mcp` in the npm registry instead, and the connection fails with `404 Not Found`.
+2. `node node_modules/@cli107/transverto/bin/mcp.js` – runs the installed package directly: no registry lookup
+   and no `npx` wrapper, which also avoids process-start issues of some clients on Windows.
+
+Claude Code (`.mcp.json` in the project root):
 
 ```json
 {
@@ -574,6 +588,17 @@ Claude Code (`.mcp.json` in the project root, or `claude mcp add transverto -- n
   }
 }
 ```
+
+```json
+{
+  "mcpServers": {
+    "transverto": {"command": "node", "args": ["node_modules/@cli107/transverto/bin/mcp.js"]}
+  }
+}
+```
+
+From the terminal: `claude mcp add transverto -- npx ctv-mcp` or
+`claude mcp add transverto -- node node_modules/@cli107/transverto/bin/mcp.js`.
 
 VS Code (`.vscode/mcp.json`):
 
@@ -585,11 +610,20 @@ VS Code (`.vscode/mcp.json`):
 }
 ```
 
-JetBrains AI Assistant: open the MCP settings of AI Assistant, add a server and paste the same `mcpServers` JSON as
-for Claude Code, with `"--cwd"` set to the project directory.
+```json
+{
+  "servers": {
+    "transverto": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${workspaceFolder}/node_modules/@cli107/transverto/bin/mcp.js", "--cwd", "${workspaceFolder}"]
+    }
+  }
+}
+```
 
-On Windows, some clients cannot start `npx` directly. Use `"command": "node"` with
-`"args": ["node_modules/@cli107/transverto/bin/mcp.js"]` (plus `--cwd` if needed) instead.
+JetBrains AI Assistant: open the MCP settings of AI Assistant, add a server and paste one of the `mcpServers`
+snippets above. Set `--cwd` (and, for the `node` variant, an absolute path to `bin/mcp.js`) to the project directory.
 
 # Commands
 <!-- commands -->
